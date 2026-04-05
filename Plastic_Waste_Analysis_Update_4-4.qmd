@@ -1,0 +1,58 @@
+---
+title: "Plastic Analysis update 4/4"
+author: "Rex Nelson"
+format: html
+---
+
+## Load Packages
+
+```{r}
+library(tidyverse)
+```
+```{r}
+plastics <- read_csv("https://raw.githubusercontent.com/rfordatascience/tidytuesday/main/data/2021/2021-01-26/plastics.csv")
+
+plastics <- plastics %>%
+  filter(parent_company != "Grand Total")
+```
+
+
+
+## Data Context
+This dataset comes from (BFFP) global brand audits, which document plastic waste collected during organized cleanup events. The data include observations from 2019 and 2020 across multiple countries.
+
+Each row represents a combination of country, year, and parent company associated with the plastic waste collected. The dataset includes counts for several plastic types, including HDPE, LDPE, PET, PP, PS, and PVC, along with a grand_total count.
+
+The dataset also includes the number of cleanups and the number of volunteers, which help describe the size and context of the audits.
+
+## Data Cleaning
+
+The dataset used in this report has already been cleaned and combined from separate 2019 and 2020 brand audit files. Based on the readme and the provided script, several cleaning steps were completed before the final dataset was published.
+
+These cleaning steps included standardizing column names, converting variables such as grand_total into numeric format, merging related columns, and combining the yearly datasets into one file. One especially important issue in the data is that "Grand Total" appears in the parent_company column, even though it is not an actual company. In this report, that value was removed before analysis.
+
+A remaining limitation is that the data are not fully tidy because the plastic types are stored in separate columns. For many analyses and visualizations, it would be helpful to restructure the data with pivot_longer() so that plastic type becomes a single variable.
+
+## Research Questions Using Current Data
+
+- Which parent companies contribute the largest total amount of plastic waste across all countries and years?
+- How does the composition of plastic types vary across countries?
+
+## Research Questions Requiring Supplemental Data
+
+- Is there a relationship between a company’s plastic waste contribution and its global revenue?
+- How do country-level recycling policies or environmental regulations relate to the amount and type of plastic waste collected?
+
+## Visualization Sketches
+
+### Visualization 1
+
+![Visualization 1 sketch](images/Image1.png){width=70%}
+
+This sketch represents a bar chart of total plastic waste by parent company, which would help identify the companies contributing the most to global plastic pollution.
+
+### Visualization 2
+
+![Visualization 2 sketch](images/Image2.png){width=70%}
+
+This sketch represents a 100% stacked bar chart showing the proportion of plastic types by country, which would help compare how plastic composition differs across countries.
